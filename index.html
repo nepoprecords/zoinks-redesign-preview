@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Zoinks Redesign Preview — Live Dev Link (v1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F8F7FC;
+      --card: #FFFFFF;
+      --border: #E5E0F5;
+      --foreground: #1E1145;
+      --muted-foreground: #645985;
+      --primary: #7C3AED;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+        .zoinks-phone-bg {
+      background: linear-gradient(180deg, #FAF8FF 0%, #F2ECFF 52%, #EAE2FF 100%);
+    }
+    .zoinks-signboard {
+      background: #FCFBF4;
+      border: 4px solid #6D28D9;
+      box-shadow: 0 12px 26px -8px rgba(91, 33, 182, 0.25), inset 0 2px 0 rgba(255,255,255,0.9);
+    }
+    .zoinks-dock {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 28px -6px rgba(46, 16, 101, 0.16), 0 0 0 1px rgba(124, 58, 237, 0.08);
+    }
+    .zoinks-mic-btn {
+      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F5F1FF 72%, #E9DFFF 100%);
+      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.18), 0 0 0 1px rgba(124, 58, 237, 0.12), inset 0 2px 6px rgba(255,255,255,0.95);
+    }
+    .zoinks-card {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 14px -2px rgba(46, 16, 101, 0.06), 0 0 0 1px rgba(124, 58, 237, 0.06);
+    }
+    .surf-lavender { background: linear-gradient(180deg, #FAF8FF 0%, #EFEAFF 100%); }
+    .surf-white { background: #FFFFFF; }
+    .surf-purple { background: linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%); }
+    .surf-checker {
+      background-color: #e5e7eb;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+    .mic-ripple-1 { animation: rippleOut 1.4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite; }
+    .mic-ripple-2 { animation: rippleOut 1.4s cubic-bezier(0.2, 0.8, 0.4, 1) 0.45s infinite; }
+
+    @keyframes boardPop {
+      0% { transform: scale(0.92) translateY(6px); opacity: 0.4; }
+      60% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .anim-board-pop { animation: boardPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    @keyframes peekDown {
+      0% { transform: translateY(-56px); opacity: 0; }
+      22%, 78% { transform: translateY(0px); opacity: 1; }
+      100% { transform: translateY(-56px); opacity: 0; }
+    }
+    .anim-peek { animation: peekDown 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    .phone-scroll::-webkit-scrollbar { width: 0px; height: 0px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 text-white font-bold text-sm shadow-sm">Z</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Zoinks Redesign Preview — Live Dev Link (v1)</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          420×480 transparent RGBA animated WebPs from <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">clips-s9.blend</code> placed inside the 4-tab app redesign. <a href="assets/mascot-confirmation-sheet.png" target="_blank" class="font-semibold text-[var(--primary)] underline ml-1">Open 7-Pose Sheet ↗</a>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs">
+        <button onclick="setStudioView('split')" id="mode-split" class="px-3 py-1.5 rounded-full font-semibold transition">Split View</button>
+        <button onclick="setStudioView('gallery')" id="mode-gallery" class="px-3 py-1.5 rounded-full font-semibold transition">7-Clip Mascot Gallery</button>
+        <button onclick="setStudioView('phone')" id="mode-phone" class="px-3 py-1.5 rounded-full font-semibold transition">4-Tab App Placement</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div id="studio-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT: LIVE 4-TAB APP WITH REAL 3D MASCOT -->
+      <section id="pane-phone" class="lg:col-span-5 flex flex-col items-center space-y-3">
+        <div class="grid grid-cols-4 gap-1 p-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs w-full max-w-[376px]">
+          <button onclick="switchTab('home')" id="top-btn-home" class="py-1.5 rounded-full font-semibold transition-colors">Home</button>
+          <button onclick="switchTab('items')" id="top-btn-items" class="py-1.5 rounded-full font-semibold transition-colors">Items</button>
+          <button onclick="switchTab('settings')" id="top-btn-settings" class="py-1.5 rounded-full font-semibold transition-colors">Settings</button>
+          <button onclick="switchTab('profile')" id="top-btn-profile" class="py-1.5 rounded-full font-semibold transition-colors">Profile</button>
+        </div>
+
+        <!-- iPhone Mockup -->
+        <div class="relative w-full max-w-[376px] rounded-[46px] p-[10px] bg-neutral-900 shadow-2xl ring-1 ring-white/15">
+          <div class="relative w-full h-[740px] rounded-[36px] overflow-hidden zoinks-phone-bg text-[#1E1145] select-none flex flex-col">
+
+            <!-- Ambient Orbs -->
+            <div class="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full bg-[#DDD1FF]/55"></div>
+            <div class="pointer-events-none absolute bottom-20 -left-16 w-64 h-64 rounded-full bg-[#DED3FF]/50"></div>
+
+            <!-- Status Bar -->
+            <div class="relative z-30 flex items-center justify-between px-6 pt-3 pb-1 text-[13px] font-semibold text-[#1E1145]">
+              <span>9:51</span>
+              <div class="w-[92px] h-[24px] bg-neutral-950 rounded-full"></div>
+              <div class="flex items-center gap-1.5 text-[11px] font-bold">
+                <span>5G</span>
+                <div class="px-1.5 py-0.5 rounded-[5px] bg-neutral-900 text-white text-[10px]">74</div>
+              </div>
+            </div>
+
+            <!-- Pull-to-refresh Peek Overlay -->
+            <div id="peek-overlay" class="hidden pointer-events-none absolute top-11 left-0 right-0 z-40 flex justify-center">
+              <div class="anim-peek px-3 py-1 rounded-full bg-white/95 shadow-md border border-violet-200 flex items-center gap-2">
+                <img data-clip="peekaboo" src="" alt="Zoinkie peek" class="w-9 h-10 object-contain" />
+                <span class="text-xs font-bold text-violet-700">All 65 items synced!</span>
+              </div>
+            </div>
+
+            <!-- ==================== TAB 1: HOME ==================== -->
+            <div id="screen-home" class="relative z-10 flex-1 flex flex-col justify-between px-5 pt-2 pb-24 overflow-hidden">
+              <div class="flex flex-col items-center relative pt-1">
+                <button onclick="switchTab('items')" class="absolute right-0 top-1.5 flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 hover:bg-white border border-violet-200/80 shadow-sm text-[11px] font-bold text-violet-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span>65 saved</span>
+                </button>
+                <div class="text-[30px] font-black tracking-tight text-[#7C3AED] leading-none">Zoinks</div>
+                <div class="mt-1.5 px-3.5 py-1 rounded-full bg-violet-200/60 text-violet-800 text-xs font-semibold">
+                  Your Memory, On Call!
+                </div>
+              </div>
+
+              <!-- Live Status Pill -->
+              <div class="h-7 flex items-center justify-center">
+                <div id="home-voice-pill" class="hidden items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-violet-200 shadow-sm text-xs font-semibold text-violet-800">
+                  <span id="home-voice-dot" class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                  <span id="home-voice-text">Listening...</span>
+                </div>
+              </div>
+
+              <!-- REAL 3D ZOINKIE + SIGNBOARD -->
+              <div class="flex flex-col items-center justify-center -mt-4 relative">
+                <div class="relative z-10 -mb-10 w-[205px] h-[230px] flex items-end justify-center pointer-events-none">
+                  <img id="home-real-mascot" data-clip="idle" src="" alt="Real 3D Zoinkie" class="w-full h-full object-contain" onerror="handleImgErr(this)" />
+                </div>
+
+                <div id="home-signboard" class="relative z-20 w-[292px] min-h-[100px] rounded-[22px] zoinks-signboard px-5 py-4 flex flex-col items-center justify-center text-center">
+                  <span id="board-badge" class="hidden mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide"></span>
+                  <p id="board-text" class="text-[16px] font-bold text-[#1E1145] leading-snug">Passport is in duffle bag</p>
+                  <span id="board-sub" class="mt-1 text-[11px] font-medium text-violet-600/80">Real 3D clips-s9.blend · idle</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-1.5 mt-3">
+                  <span class="h-1.5 rounded-full bg-violet-600 w-5"></span>
+                  <span class="h-1.5 rounded-full bg-violet-300 w-1.5"></span>
+                  <span class="h-1.5 rounded-full bg-violet-300 w-1.5"></span>
+                  <span class="h-1.5 rounded-full bg-violet-300 w-1.5"></span>
+                </div>
+              </div>
+
+              <!-- Mic Button -->
+              <div class="flex flex-col items-center pb-1">
+                <div class="relative flex items-center justify-center">
+                  <span id="mic-ripple-a" class="hidden absolute inset-0 rounded-full bg-sky-400/35 mic-ripple-1"></span>
+                  <span id="mic-ripple-b" class="hidden absolute inset-0 rounded-full bg-violet-500/30 mic-ripple-2"></span>
+                  <button onclick="triggerVoiceDemo()" class="relative z-10 w-[82px] h-[82px] rounded-full zoinks-mic-btn flex items-center justify-center transition-transform active:scale-95 hover:scale-105">
+                    <svg class="w-8 h-8 text-[#7C3AED]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V20h2a1 1 0 1 1 0 2H9a1 1 0 1 1 0-2h2v-2.07A7 7 0 0 1 5 11a1 1 0 1 1 2 0 5 5 0 0 0 10 0z"/>
+                    </svg>
+                  </button>
+                </div>
+                <span id="mic-caption" class="mt-2 text-[13px] font-semibold text-violet-700/80">Tap to test real voice states</span>
+              </div>
+            </div>
+
+            <!-- ==================== TAB 2: ITEMS ==================== -->
+            <div id="screen-items" class="hidden relative z-10 flex-1 flex flex-col overflow-hidden pb-20">
+              <div class="px-5 pt-2 pb-2.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-[22px] font-extrabold tracking-tight">Memory Bank</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[11px] font-bold">65</span>
+                  </div>
+                  <button onclick="triggerPeekDemo()" class="px-2.5 py-1 rounded-full bg-violet-100 hover:bg-violet-200 text-[11px] font-bold text-violet-700">
+                    Sync Peek
+                  </button>
+                </div>
+
+                <!-- Real 3D Peekaboo Mascot above Search Bar -->
+                <div class="relative pt-5">
+                  <div class="absolute -top-2 right-10 z-10 w-14 h-16 pointer-events-none">
+                    <img data-clip="peekaboo" src="" alt="Zoinkie peeking" class="w-full h-full object-contain" onerror="handleImgErr(this)" />
+                  </div>
+                  <div class="relative flex items-center z-20">
+                    <svg class="w-4 h-4 text-violet-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input id="items-search-input" oninput="renderItems()" type="text" placeholder="Search or ask Zoinkie..." class="w-full pl-9 pr-11 py-2.5 rounded-2xl bg-white/95 border border-violet-200/80 text-[13px] font-medium placeholder-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400 shadow-sm" />
+                  </div>
+                </div>
+
+                <div id="room-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+              </div>
+
+              <div id="items-list-container" class="flex-1 overflow-y-auto phone-scroll px-5 space-y-2.5 pb-6"></div>
+            </div>
+
+            <!-- ==================== TAB 3: SETTINGS ==================== -->
+            <div id="screen-settings" class="hidden relative z-10 flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[24px] font-extrabold tracking-tight">Settings</h2>
+                <span class="px-2.5 py-1 rounded-full bg-violet-100 text-violet-700 text-[11px] font-bold">Voice &amp; Feel</span>
+              </div>
+
+              <!-- Voice Studio with REAL 3D Listen Zoinkie -->
+              <div class="rounded-[24px] p-3.5 bg-gradient-to-br from-white via-violet-50/70 to-sky-50/80 border border-violet-200/80 shadow-sm space-y-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-100 to-violet-100 border border-violet-200 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img data-clip="listen" src="" alt="Zoinkie Voice Studio" class="w-16 h-16 object-contain" onerror="handleImgErr(this)" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-violet-500">Zoinkie Voice Studio</div>
+                    <div id="settings-voice-title" class="text-[15px] font-extrabold truncate">Zoinkie · Warm &amp; Playful</div>
+                    <p class="text-[11px] text-slate-500">Real 3D "listen" loop</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button onclick="pickVoice('Zoinkie','Warm & Playful')" class="voice-chip py-1.5 rounded-xl text-[11px] font-bold bg-violet-600 text-white">Zoinkie</button>
+                  <button onclick="pickVoice('Nova','Crisp & Calm')" class="voice-chip py-1.5 rounded-xl text-[11px] font-bold bg-white text-violet-800 border border-violet-200">Nova</button>
+                  <button onclick="pickVoice('Breezy','Upbeat')" class="voice-chip py-1.5 rounded-xl text-[11px] font-bold bg-white text-violet-800 border border-violet-200">Breezy</button>
+                  <button onclick="pickVoice('Classic','Neutral')" class="voice-chip py-1.5 rounded-xl text-[11px] font-bold bg-white text-violet-800 border border-violet-200">Classic</button>
+                </div>
+              </div>
+
+              <!-- Security -->
+              <div class="zoinks-card rounded-[22px] divide-y divide-violet-100/80">
+                <div class="p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="text-[14px] font-bold">App Lock (Face ID)</div>
+                    <div class="text-[11px] text-slate-500">Require Face ID to open Zoinks</div>
+                  </div>
+                  <div class="w-11 h-6 rounded-full bg-violet-600 p-0.5 flex justify-end"><span class="w-5 h-5 rounded-full bg-white"></span></div>
+                </div>
+                <div class="p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="text-[14px] font-bold">Auto-Clean Fillers</div>
+                    <div class="text-[11px] text-slate-500">Strip "um" &amp; "uh" from saves</div>
+                  </div>
+                  <div class="w-11 h-6 rounded-full bg-violet-600 p-0.5 flex justify-end"><span class="w-5 h-5 rounded-full bg-white"></span></div>
+                </div>
+              </div>
+
+              <!-- Review Card with REAL 3D Kiss/Heart Zoinkie -->
+              <div class="rounded-[24px] p-4 bg-gradient-to-br from-[#6D28D9] via-[#5B21B6] to-[#4C1D95] text-white shadow-lg flex items-center justify-between gap-2">
+                <div class="space-y-1.5 max-w-[185px]">
+                  <div class="text-amber-300 text-sm">★★★★★</div>
+                  <h4 class="text-[17px] font-extrabold leading-tight">Loving Zoinks?</h4>
+                  <p class="text-[11px] text-violet-100/90 leading-snug">Your review helps more people find what they need.</p>
+                  <span class="mt-1 inline-flex px-3 py-1.5 rounded-xl bg-white text-violet-800 text-xs font-extrabold">Write a Review →</span>
+                </div>
+                <img data-clip="kiss" src="" alt="Zoinkie heart kiss" class="w-28 h-32 object-contain shrink-0 -mr-2" onerror="handleImgErr(this)" />
+              </div>
+
+              <p class="text-center text-[11px] text-slate-400 font-medium pb-4">Zoinks v1.0.2 (Build 28)</p>
+            </div>
+
+            <!-- ==================== TAB 4: PROFILE ==================== -->
+            <div id="screen-profile" class="hidden relative z-10 flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-24 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[24px] font-extrabold tracking-tight">My Profile</h2>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Synced</span>
+              </div>
+
+              <!-- Hero Card with REAL 3D Wave Zoinkie -->
+              <div class="zoinks-card rounded-[24px] p-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-violet-500 to-purple-800 flex items-center justify-center text-white text-xl font-extrabold shrink-0">O</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-[18px] font-extrabold truncate">Ozzy</div>
+                    <p class="text-xs text-slate-500 truncate">ozzy@zoinksapp.com</p>
+                    <span class="mt-1 inline-block px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[10px] font-bold">Since Dec 2025</span>
+                  </div>
+                  <img data-clip="wave" src="" alt="Zoinkie wave" class="w-20 h-24 object-contain shrink-0 -mr-2" onerror="handleImgErr(this)" />
+                </div>
+                <div class="mt-3 pt-3 border-t border-violet-100 grid grid-cols-3 gap-2 text-center">
+                  <div class="p-2 rounded-xl bg-violet-50/80"><div class="text-[15px] font-black text-violet-700">65</div><div class="text-[10px] font-bold text-slate-500">MEMORIES</div></div>
+                  <div class="p-2 rounded-xl bg-sky-50/80"><div class="text-[15px] font-black text-sky-600">5</div><div class="text-[10px] font-bold text-slate-500">ROOMS</div></div>
+                  <div class="p-2 rounded-xl bg-emerald-50/80"><div class="text-[15px] font-black text-emerald-600">12d</div><div class="text-[10px] font-bold text-slate-500">STREAK</div></div>
+                </div>
+              </div>
+
+              <!-- Single Honest Plan Card -->
+              <div class="zoinks-card rounded-[24px] p-4 space-y-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-500 flex items-center justify-center font-bold">★</span>
+                  <div>
+                    <div class="text-[15px] font-extrabold">Limitless Plan <span class="ml-1 px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[10px]">Monthly</span></div>
+                    <p class="text-[11px] text-slate-500">Renews in 14 days</p>
+                  </div>
+                </div>
+                <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200/70 text-xs font-bold text-emerald-800">
+                  ∞ Unlimited items &amp; voice recall
+                </div>
+                <button class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-700 text-white text-[13px] font-bold">
+                  Switch to Yearly · Save 35%
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating 4-Tab Dock -->
+            <div class="absolute bottom-3.5 inset-x-4 z-30">
+              <div class="zoinks-dock rounded-full p-1.5 grid grid-cols-4 gap-1">
+                <button onclick="switchTab('home')" id="dock-home" class="flex flex-col items-center justify-center py-1.5 rounded-full transition-all">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.3 3 10.6V21h6.5v-6h5v6H21V10.6L12 3.3z"/></svg>
+                  <span class="text-[10px] font-bold mt-0.5">Home</span>
+                </button>
+                <button onclick="switchTab('items')" id="dock-items" class="flex flex-col items-center justify-center py-1.5 rounded-full transition-all">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+                  <span class="text-[10px] font-bold mt-0.5">Items</span>
+                </button>
+                <button onclick="switchTab('settings')" id="dock-settings" class="flex flex-col items-center justify-center py-1.5 rounded-full transition-all">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                  <span class="text-[10px] font-bold mt-0.5">Settings</span>
+                </button>
+                <button onclick="switchTab('profile')" id="dock-profile" class="flex flex-col items-center justify-center py-1.5 rounded-full transition-all">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+                  <span class="text-[10px] font-bold mt-0.5">Profile</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home Clip Quick Switcher -->
+        <div class="w-full max-w-[376px] p-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] grid grid-cols-4 gap-1.5 text-xs">
+          <button onclick="setHomeClip('idle')" class="py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Idle</button>
+          <button onclick="setHomeClip('listen')" class="py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Listen</button>
+          <button onclick="setHomeClip('think')" class="py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Think</button>
+          <button onclick="setHomeClip('celebrate')" class="py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Celebrate</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: 7 REAL ANIMATED MASCOT CLIPS + SURFACE TESTER -->
+      <section id="pane-gallery" class="lg:col-span-7 space-y-4">
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">7 Real Animated Clips (`clips-s9.blend`)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Switch stage surface below to verify clean alpha transparency on every app background.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button onclick="setSurface('surf-lavender')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[#F4EEFF] text-[#1E1145] font-semibold">Lavender</button>
+            <button onclick="setSurface('surf-white')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white text-slate-900 font-semibold">White</button>
+            <button onclick="setSurface('surf-purple')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[#5B21B6] text-white font-semibold">Dark Purple</button>
+            <button onclick="setSurface('surf-checker')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold">Alpha Grid</button>
+          </div>
+        </div>
+
+        <div id="gallery-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const MASCOT_URI = {"idle": "assets/idle.webp", "listen": "assets/listen.webp", "think": "assets/think.webp", "celebrate": "assets/celebrate.webp", "peekaboo": "assets/peekaboo.webp", "kiss": "assets/kiss.webp", "wave": "assets/wave.webp"};
+    const clips = [
+      { key: "idle", title: "idle", tab: "home", where: "Home · Resting Stage", size: "393 KB", action: () => { switchTab("home"); setHomeClip("idle"); } },
+      { key: "listen", title: "listen", tab: "home", where: "Home & Settings · Listening", size: "263 KB", action: () => { switchTab("home"); setHomeClip("listen"); } },
+      { key: "think", title: "think", tab: "home", where: "Home · Searching Vault", size: "243 KB", action: () => { switchTab("home"); setHomeClip("think"); } },
+      { key: "celebrate", title: "celebrate", tab: "home", where: "Home · Saved / Found!", size: "370 KB", action: () => { switchTab("home"); setHomeClip("celebrate"); } },
+      { key: "peekaboo", title: "peekaboo", tab: "items", where: "Items · Search & Sync Peek", size: "185 KB", action: () => { switchTab("items"); triggerPeekDemo(); } },
+      { key: "kiss", title: "kiss", tab: "settings", where: "Settings · Loving Zoinks?", size: "251 KB", action: () => { switchTab("settings"); } },
+      { key: "wave", title: "wave", tab: "profile", where: "Profile · Greeting Ozzy", size: "189 KB", action: () => { switchTab("profile"); } }
+    ];
+
+    const itemsData = [
+      { name: "BMW", note: "", room: "Hangar", spot: "hangar", emoji: "🚗", tint: "bg-sky-100" },
+      { name: "tape roll", note: "3M", room: "Studio", spot: "studio › storage box", emoji: "📼", tint: "bg-amber-100" },
+      { name: "medicine", note: "son's", room: "Kitchen", spot: "kitchen › top", emoji: "💊", tint: "bg-rose-100" },
+      { name: "hot sauce", note: "spicy", room: "Kitchen", spot: "kitchen › table", emoji: "🌶️", tint: "bg-orange-100" },
+      { name: "battery", note: "son's kid's", room: "Hallway", spot: "hallway › bottom shelf", emoji: "🔋", tint: "bg-emerald-100" },
+      { name: "passport", note: "", room: "Travel", spot: "duffle bag", emoji: "🛂", tint: "bg-cyan-100" }
+    ];
+
+    let activeSurface = "surf-lavender";
+    let currentRoom = "All";
+    let voiceTimer = null;
+
+    function setStudioView(mode) {
+      const phone = document.getElementById("pane-phone");
+      const gallery = document.getElementById("pane-gallery");
+      ["split", "gallery", "phone"].forEach(m => {
+        const b = document.getElementById(`mode-${m}`);
+        b.className = m === mode
+          ? "px-3 py-1.5 rounded-full font-semibold bg-violet-600 text-white shadow-sm transition"
+          : "px-3 py-1.5 rounded-full font-semibold text-[var(--muted-foreground)] transition";
+      });
+      if (mode === "split") {
+        phone.classList.remove("hidden"); gallery.classList.remove("hidden");
+        phone.className = "lg:col-span-5 flex flex-col items-center space-y-3";
+        gallery.className = "lg:col-span-7 space-y-4";
+      } else if (mode === "gallery") {
+        phone.classList.add("hidden"); gallery.classList.remove("hidden");
+        gallery.className = "lg:col-span-12 space-y-4";
+      } else {
+        gallery.classList.add("hidden"); phone.classList.remove("hidden");
+        phone.className = "lg:col-span-12 flex flex-col items-center space-y-3";
+      }
+    }
+
+    function setSurface(cls) {
+      activeSurface = cls;
+      document.querySelectorAll(".mascot-stage-box").forEach(el => {
+        el.className = `mascot-stage-box h-48 rounded-xl flex items-center justify-center p-2 ${cls}`;
+      });
+    }
+
+    function renderGallery() {
+      document.getElementById("gallery-cards").innerHTML = clips.map((c, idx) => `
+        <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <div class="mascot-stage-box h-48 rounded-xl flex items-center justify-center p-2 ${activeSurface}">
+            <img src="${MASCOT_URI[c.key]}" alt="${c.title}" class="h-full w-auto object-contain" onerror="handleImgErr(this)" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">${c.title} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${c.size})</span></div>
+              <div class="text-xs text-[var(--muted-foreground)]">${c.where}</div>
+            </div>
+            <button onclick="clips[${idx}].action()" class="px-2.5 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-semibold hover:bg-violet-700 transition shrink-0">
+              Preview in App
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      ["home", "items", "settings", "profile"].forEach(t => {
+        document.getElementById(`screen-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`dock-${t}`).className = t === tab
+          ? "flex flex-col items-center justify-center py-1.5 rounded-full bg-violet-100 text-violet-700 transition-all"
+          : "flex flex-col items-center justify-center py-1.5 rounded-full text-slate-400 hover:text-violet-600 transition-all";
+        document.getElementById(`top-btn-${t}`).className = t === tab
+          ? "py-1.5 rounded-full font-semibold bg-violet-600 text-white shadow-sm transition-colors"
+          : "py-1.5 rounded-full font-semibold text-[var(--muted-foreground)] transition-colors";
+      });
+    }
+
+    function setHomeClip(clip) {
+      clearTimeout(voiceTimer);
+      document.getElementById("home-real-mascot").src = MASCOT_URI[clip];
+      const pill = document.getElementById("home-voice-pill");
+      const pillText = document.getElementById("home-voice-text");
+      const board = document.getElementById("home-signboard");
+      const badge = document.getElementById("board-badge");
+      const text = document.getElementById("board-text");
+      const sub = document.getElementById("board-sub");
+      const r1 = document.getElementById("mic-ripple-a");
+      const r2 = document.getElementById("mic-ripple-b");
+
+      r1.classList.add("hidden"); r2.classList.add("hidden");
+      pill.classList.add("hidden"); badge.classList.add("hidden");
+      board.classList.remove("anim-board-pop"); void board.offsetWidth; board.classList.add("anim-board-pop");
+
+      if (clip === "idle") {
+        text.textContent = "Passport is in duffle bag";
+        sub.textContent = "Real 3D clips-s9.blend · idle";
+      } else if (clip === "listen") {
+        pill.classList.remove("hidden"); pill.classList.add("flex");
+        pillText.textContent = '"Where did I put my passport?"';
+        r1.classList.remove("hidden"); r2.classList.remove("hidden");
+        text.textContent = "Go ahead, I'm listening...";
+        sub.textContent = "Real 3D clips-s9.blend · listen";
+      } else if (clip === "think") {
+        pill.classList.remove("hidden"); pill.classList.add("flex");
+        pillText.textContent = "Checking your 65 memories...";
+        text.textContent = "Hmm, let me check...";
+        sub.textContent = "Real 3D clips-s9.blend · think";
+      } else if (clip === "celebrate") {
+        badge.textContent = "★ FOUND IT!";
+        badge.className = "mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-emerald-100 text-emerald-700";
+        text.textContent = "Passport is in duffle bag";
+        sub.textContent = "Real 3D clips-s9.blend · celebrate";
+      }
+    }
+
+    function triggerVoiceDemo() {
+      switchTab("home");
+      setHomeClip("listen");
+      voiceTimer = setTimeout(() => {
+        setHomeClip("think");
+        voiceTimer = setTimeout(() => setHomeClip("celebrate"), 1400);
+      }, 1500);
+    }
+
+    function triggerPeekDemo() {
+      const el = document.getElementById("peek-overlay");
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2250);
+    }
+
+    function pickVoice(name, desc) {
+      document.getElementById("settings-voice-title").textContent = `${name} · ${desc}`;
+      document.querySelectorAll(".voice-chip").forEach(b => {
+        const active = b.textContent.trim() === name;
+        b.className = active
+          ? "voice-chip py-1.5 rounded-xl text-[11px] font-bold bg-violet-600 text-white"
+          : "voice-chip py-1.5 rounded-xl text-[11px] font-bold bg-white text-violet-800 border border-violet-200";
+      });
+    }
+
+    function renderItems() {
+      const q = (document.getElementById("items-search-input").value || "").toLowerCase();
+      const rooms = ["All", "Kitchen", "Studio", "Hallway", "Hangar", "Travel"];
+      document.getElementById("room-pills").innerHTML = rooms.map(r => `
+        <button onclick="currentRoom='${r}'; renderItems();" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold ${
+          currentRoom === r ? "bg-violet-600 text-white" : "bg-white/85 text-violet-800 border border-violet-200"
+        }">${r}</button>
+      `).join("");
+
+      const filtered = itemsData.filter(it => (currentRoom === "All" || it.room === currentRoom) && (!q || it.name.toLowerCase().includes(q) || it.spot.toLowerCase().includes(q)));
+      document.getElementById("items-list-container").innerHTML = filtered.map(it => `
+        <div class="zoinks-card rounded-[20px] p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-[14px] ${it.tint} flex items-center justify-center text-lg shrink-0">${it.emoji}</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[14px] font-bold">${it.name}</span>
+              ${it.note ? `<span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[10px] font-bold">${it.note}</span>` : ""}
+            </div>
+            <div class="text-xs font-semibold text-violet-700">📍 ${it.spot}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleImgErr(img) {
+      if (img.dataset.err) return;
+      img.dataset.err = "1";
+      img.alt = "Mascot failed to decode";
+    }
+
+    document.querySelectorAll("img[data-clip]").forEach(img => { img.src = MASCOT_URI[img.dataset.clip] || ""; });
+    renderGallery();
+    renderItems();
+    switchTab("home");
+    setStudioView("split");
+  </script>
+</body>
+</html>
