@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Zoinkie 3 Complex Clips — Before vs. After (Listen · Think · Celebrate)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F8F7FC;
+      --card: #FFFFFF;
+      --border: #E5E0F5;
+      --foreground: #1E1145;
+      --muted-foreground: #645985;
+      --primary: #7C3AED;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+        .surf-lavender { background: linear-gradient(180deg, #FAF8FF 0%, #EFEAFF 100%); }
+    .surf-white { background: #FFFFFF; }
+    .surf-checker {
+      background-color: #e5e7eb;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 py-5 sm:px-6 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 text-white font-bold text-sm shadow-sm">Z</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Zoinkie 3 Complex Clips: Before vs. After</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Full-body acting, eye darts, weight &amp; jump physics on the upgraded rig. <a href="index.html" class="font-semibold text-[var(--primary)] underline ml-1">← 4-Tab Preview</a> · <a href="compare-wave.html" class="font-semibold text-[var(--primary)] underline ml-1">Wave Audit</a> · <a href="assets/compare-complex/complex-compare-sheet.png?v=4" target="_blank" class="font-semibold text-[var(--primary)] underline ml-1">Filmstrip ↗</a>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="flex p-1 rounded-full bg-[var(--card)] border border-[var(--border)]">
+          <button onclick="setSpeed('norm')" id="spd-norm" class="px-3 py-1 rounded-full font-semibold transition">1× Normal</button>
+          <button onclick="setSpeed('slow')" id="spd-slow" class="px-3 py-1 rounded-full font-semibold transition">0.5× Slow-Mo</button>
+        </div>
+        <div class="flex p-1 rounded-full bg-[var(--card)] border border-[var(--border)] gap-1">
+          <button onclick="setSurface('surf-lavender')" class="px-2.5 py-1 rounded-full bg-[#F4EEFF] text-[#1E1145] font-semibold">Lavender</button>
+          <button onclick="setSurface('surf-white')" class="px-2.5 py-1 rounded-full bg-white text-slate-900 font-semibold">White</button>
+          <button onclick="setSurface('surf-checker')" class="px-2.5 py-1 rounded-full font-semibold">Alpha</button>
+        </div>
+        <button onclick="restartSync()" class="px-3 py-1.5 rounded-full bg-violet-600 text-white font-semibold hover:bg-violet-700 transition">↻ Sync Replay</button>
+      </div>
+    </header>
+
+    <!-- Clip Tabs -->
+    <div class="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm">
+      <button onclick="setClipTab('listen')" id="tab-listen" class="flex-1 py-2 px-3 rounded-xl font-semibold transition">1. Listen (Voice Hero)</button>
+      <button onclick="setClipTab('think')" id="tab-think" class="flex-1 py-2 px-3 rounded-xl font-semibold transition">2. Think (Smart Search)</button>
+      <button onclick="setClipTab('celebrate')" id="tab-celebrate" class="flex-1 py-2 px-3 rounded-xl font-semibold transition">3. Celebrate (Saved / Found!)</button>
+      <button onclick="setClipTab('all')" id="tab-all" class="py-2 px-4 rounded-xl font-semibold transition">All 3</button>
+    </div>
+
+    <!-- Clips Container -->
+    <div id="clips-root" class="space-y-6"></div>
+  </div>
+
+  <script>
+    const COMPLEX_URI = {"before_listen": "assets/compare-complex/before_listen.webp?v=4", "before_listen_slow": "assets/compare-complex/before_listen_slow.webp?v=4", "after_listen": "assets/compare-complex/after_listen.webp?v=4", "after_listen_slow": "assets/compare-complex/after_listen_slow.webp?v=4", "before_think": "assets/compare-complex/before_think.webp?v=4", "before_think_slow": "assets/compare-complex/before_think_slow.webp?v=4", "after_think": "assets/compare-complex/after_think.webp?v=4", "after_think_slow": "assets/compare-complex/after_think_slow.webp?v=4", "before_celebrate": "assets/compare-complex/before_celebrate.webp?v=4", "before_celebrate_slow": "assets/compare-complex/before_celebrate_slow.webp?v=4", "after_celebrate": "assets/compare-complex/after_celebrate.webp?v=4", "after_celebrate_slow": "assets/compare-complex/after_celebrate_slow.webp?v=4"};
+    let currentTab = "listen";
+    let currentSpeed = "norm";
+    let currentSurface = "surf-lavender";
+
+    const CLIP_SPECS = [
+      {
+        key: "listen",
+        title: "1. Listen — Home Voice Mic & Settings Voice Studio",
+        beforeMeta: "2.40s · Frozen clavicles, static right arm, flat wrist",
+        afterMeta: "2.40s · Active shoulder, ear-cup palm, open inviting right hand, double nod",
+        beforeNote: "Right arm stays frozen at his side while the left arm hinges directly from the body socket without clavicle elevation or attentive nod life.",
+        afterNote: "Left clavicle leads (+14°), fingers gather warmly behind the speaker dots, right arm opens forward in a friendly 'go ahead' gesture, and Zoinkie gives two subtle attentive head nods with a natural blink."
+      },
+      {
+        key: "think",
+        title: "2. Think — Searching 65 Memories & Recall",
+        beforeMeta: "2.60s · Minimal eye acting, static left arm",
+        afterMeta: "2.80s · Eye-dart scan (left → right), finger tap, asymmetric brows & 'Aha!' pop",
+        beforeNote: "Holds a single chin pose with minimal upper-body counterbalance and muted facial transitions.",
+        afterNote: "Eyes actively dart up-left → hold → up-right while his index finger taps on his chin, brows lift asymmetrically with a subtle smirk, and then everything pops into an 'Aha!' smile + index spark at the end."
+      },
+      {
+        key: "celebrate",
+        title: "3. Celebrate — Saved / Found It! Airborne Triumph",
+        beforeMeta: "3.40s · 90deg forearm/wrist twist, flat starfish palms",
+        afterMeta: "3.00s · Deep squash → airborne toe-point + fist-to-jazz-hands → cushioned rebound",
+        beforeNote: "Hands flatten to curl=0.00 starfish paddles and forearms/wrists twist awkwardly at peak.",
+        afterNote: "Deep knee-bend squash with excited fists launches into a true gravity-parabola jump with lifted pointed toes, symmetrical V-cheer arms popping open into radiant palms, wide joyful eyes, and a cushioned landing rebound."
+      }
+    ];
+
+    function setClipTab(tab) {
+      currentTab = tab;
+      ["listen", "think", "celebrate", "all"].forEach(t => {
+        const b = document.getElementById(`tab-${t}`);
+        b.className = t === tab
+          ? "py-2 px-3 rounded-xl font-semibold bg-violet-600 text-white shadow-sm transition " + (t === "all" ? "" : "flex-1")
+          : "py-2 px-3 rounded-xl font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition " + (t === "all" ? "" : "flex-1");
+      });
+      renderClips();
+    }
+
+    function setSpeed(spd) {
+      currentSpeed = spd;
+      document.getElementById("spd-norm").className = spd === "norm"
+        ? "px-3 py-1 rounded-full font-semibold bg-violet-600 text-white transition"
+        : "px-3 py-1 rounded-full font-semibold text-[var(--muted-foreground)] transition";
+      document.getElementById("spd-slow").className = spd === "slow"
+        ? "px-3 py-1 rounded-full font-semibold bg-violet-600 text-white transition"
+        : "px-3 py-1 rounded-full font-semibold text-[var(--muted-foreground)] transition";
+      restartSync();
+    }
+
+    function setSurface(cls) {
+      currentSurface = cls;
+      document.querySelectorAll(".stage-box").forEach(el => {
+        el.className = `stage-box h-72 rounded-xl flex items-center justify-center p-2 ${cls}`;
+      });
+    }
+
+    function renderClips() {
+      const list = currentTab === "all" ? CLIP_SPECS : CLIP_SPECS.filter(c => c.key === currentTab);
+      const sfx = currentSpeed === "slow" ? "_slow" : "";
+      document.getElementById("clips-root").innerHTML = list.map(c => `
+        <section class="space-y-2.5">
+          <h2 class="text-sm sm:text-base font-bold">${c.title}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 font-bold">BEFORE · Claude (s9)</span>
+                <span class="text-[var(--muted-foreground)] truncate">${c.beforeMeta}</span>
+              </div>
+              <div class="stage-box h-72 rounded-xl flex items-center justify-center p-2 ${currentSurface}">
+                <img class="sync-clip h-full w-auto object-contain" data-key="before_${c.key}" src="${COMPLEX_URI[`before_${c.key}${sfx}`] || ""}" alt="Before ${c.key}" />
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">${c.beforeNote}</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--card)] border border-violet-500/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-bold">AFTER · Fine-Tuned Rig</span>
+                <span class="text-[var(--muted-foreground)] truncate">${c.afterMeta}</span>
+              </div>
+              <div class="stage-box h-72 rounded-xl flex items-center justify-center p-2 ${currentSurface}">
+                <img class="sync-clip h-full w-auto object-contain" data-key="after_${c.key}" src="${COMPLEX_URI[`after_${c.key}${sfx}`] || ""}" alt="After ${c.key}" />
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">${c.afterNote}</p>
+            </div>
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function restartSync() {
+      const sfx = currentSpeed === "slow" ? "_slow" : "";
+      document.querySelectorAll(".sync-clip").forEach(img => {
+        const key = img.dataset.key + sfx;
+        img.src = "";
+        setTimeout(() => { img.src = COMPLEX_URI[key] || ""; }, 20);
+      });
+    }
+
+    setSpeed("norm");
+    setClipTab("listen");
+  </script>
+</body>
+</html>
