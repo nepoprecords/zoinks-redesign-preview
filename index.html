@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Zoinks Redesign Preview — Live Dev Link (v2 Vibrant)</title>
+  <title>Zoinks Best Bud Mascot Suite — Live Dev Link (v6 HQ)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -18,7 +18,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-        .zoinks-phone-bg {
+    .zoinks-phone-bg {
       background: linear-gradient(180deg, #FAF8FF 0%, #F2ECFF 52%, #EAE2FF 100%);
     }
     .zoinks-signboard {
@@ -86,12 +86,14 @@
     <!-- Header -->
     <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 border-b border-[var(--border)]">
       <div class="space-y-1">
-        <div class="flex items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 text-white font-bold text-sm shadow-sm">Z</span>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Zoinks Redesign Preview — Live Dev Link (v2 · Vibrant Colors)</h1>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Zoinks Best Bud Mascot Suite — Live Dev Link (v6 HQ)</h1>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 text-[11px] font-bold">9 Clips · 600×680 HEVC-Alpha</span>
         </div>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-          420×480 vibrant transparent RGBA animated WebPs from <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">clips-s9.blend</code> matched to website &amp; reference turnaround. <a href="assets/mascot-confirmation-sheet.png?v=2" target="_blank" class="font-semibold text-[var(--primary)] underline ml-1">Open 7-Pose Sheet ↗</a>
+          Full-body expressions, IK hands &amp; Corrective Smooth joints from <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">zoinkie-fluid-rig.blend</code>. Total iPhone bundle: <strong>2,618.8 KB</strong> (9 HEVC-Alpha <code>.mov</code> files).
+          <a href="assets/v6/best-bud-suite-sheet.png?v=6" target="_blank" class="font-semibold text-[var(--primary)] underline ml-1">Open 9-Pose HQ Sheet ↗</a>
         </p>
       </div>
 
@@ -99,15 +101,15 @@
         <a href="compare-complex.html" class="px-3 py-1.5 rounded-full font-semibold bg-violet-500/15 text-violet-700 hover:bg-violet-500/25 transition">3 Complex Clips 🔥</a>
         <a href="compare-wave.html" class="px-3 py-1.5 rounded-full font-semibold bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 transition">Compare Wave ✨</a>
         <button onclick="setStudioView('split')" id="mode-split" class="px-3 py-1.5 rounded-full font-semibold transition">Split View</button>
-        <button onclick="setStudioView('gallery')" id="mode-gallery" class="px-3 py-1.5 rounded-full font-semibold transition">7-Clip Mascot Gallery</button>
-        <button onclick="setStudioView('phone')" id="mode-phone" class="px-3 py-1.5 rounded-full font-semibold transition">4-Tab App Placement</button>
+        <button onclick="setStudioView('gallery')" id="mode-gallery" class="px-3 py-1.5 rounded-full font-semibold transition">9-Clip Gallery</button>
+        <button onclick="setStudioView('phone')" id="mode-phone" class="px-3 py-1.5 rounded-full font-semibold transition">4-Tab iPhone Mockup</button>
       </div>
     </header>
 
     <!-- Main Layout -->
     <div id="studio-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- LEFT: LIVE 4-TAB APP WITH REAL 3D MASCOT -->
+      <!-- LEFT: LIVE 4-TAB APP WITH REAL 3D BEST BUD MASCOT -->
       <section id="pane-phone" class="lg:col-span-5 flex flex-col items-center space-y-3">
         <div class="grid grid-cols-4 gap-1 p-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs w-full max-w-[376px]">
           <button onclick="switchTab('home')" id="top-btn-home" class="py-1.5 rounded-full font-semibold transition-colors">Home</button>
@@ -130,14 +132,14 @@
               <div class="w-[92px] h-[24px] bg-neutral-950 rounded-full"></div>
               <div class="flex items-center gap-1.5 text-[11px] font-bold">
                 <span>5G</span>
-                <div class="px-1.5 py-0.5 rounded-[5px] bg-neutral-900 text-white text-[10px]">74</div>
+                <div class="px-1.5 py-0.5 rounded-[5px] bg-neutral-900 text-white text-[10px]">88</div>
               </div>
             </div>
 
             <!-- Pull-to-refresh Peek Overlay -->
             <div id="peek-overlay" class="hidden pointer-events-none absolute top-11 left-0 right-0 z-40 flex justify-center">
               <div class="anim-peek px-3 py-1 rounded-full bg-white/95 shadow-md border border-violet-200 flex items-center gap-2">
-                <img data-clip="peekaboo" src="" alt="Zoinkie peek" class="w-9 h-10 object-contain" />
+                <img data-clip="buddy_peek" src="" alt="Zoinkie Scout Peek" class="w-9 h-10 object-contain" />
                 <span class="text-xs font-bold text-violet-700">All 65 items synced!</span>
               </div>
             </div>
@@ -151,7 +153,7 @@
                 </button>
                 <div class="text-[30px] font-black tracking-tight text-[#7C3AED] leading-none">Zoinks</div>
                 <div class="mt-1.5 px-3.5 py-1 rounded-full bg-violet-200/60 text-violet-800 text-xs font-semibold">
-                  Your Memory, On Call!
+                  Your Best Bud Memory App!
                 </div>
               </div>
 
@@ -166,13 +168,13 @@
               <!-- REAL 3D ZOINKIE + SIGNBOARD -->
               <div class="flex flex-col items-center justify-center -mt-4 relative">
                 <div class="relative z-10 -mb-10 w-[205px] h-[230px] flex items-end justify-center pointer-events-none">
-                  <img id="home-real-mascot" data-clip="idle" src="" alt="Real 3D Zoinkie" class="w-full h-full object-contain" onerror="handleImgErr(this)" />
+                  <img id="home-real-mascot" data-clip="buddy_idle" src="" alt="Best Bud Zoinkie" class="w-full h-full object-contain" onerror="handleImgErr(this)" />
                 </div>
 
                 <div id="home-signboard" class="relative z-20 w-[292px] min-h-[100px] rounded-[22px] zoinks-signboard px-5 py-4 flex flex-col items-center justify-center text-center">
                   <span id="board-badge" class="hidden mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide"></span>
                   <p id="board-text" class="text-[16px] font-bold text-[#1E1145] leading-snug">Passport is in duffle bag</p>
-                  <span id="board-sub" class="mt-1 text-[11px] font-medium text-violet-600/80">Real 3D clips-s9.blend · idle</span>
+                  <span id="board-sub" class="mt-1 text-[11px] font-medium text-violet-600/80">Best Bud Suite v6 · buddy_idle</span>
                 </div>
 
                 <div class="flex items-center justify-center gap-1.5 mt-3">
@@ -194,7 +196,7 @@
                     </svg>
                   </button>
                 </div>
-                <span id="mic-caption" class="mt-2 text-[13px] font-semibold text-violet-700/80">Tap to test real voice states</span>
+                <span id="mic-caption" class="mt-2 text-[13px] font-semibold text-violet-700/80">Tap mic for live voice-to-save flow</span>
               </div>
             </div>
 
@@ -206,21 +208,26 @@
                     <h2 class="text-[22px] font-extrabold tracking-tight">Memory Bank</h2>
                     <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[11px] font-bold">65</span>
                   </div>
-                  <button onclick="triggerPeekDemo()" class="px-2.5 py-1 rounded-full bg-violet-100 hover:bg-violet-200 text-[11px] font-bold text-violet-700">
-                    Sync Peek
-                  </button>
+                  <div class="flex items-center gap-1">
+                    <button onclick="toggleNotFoundDemo()" id="btn-test-oops" class="px-2 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">
+                      Test Oops
+                    </button>
+                    <button onclick="triggerPeekDemo()" class="px-2.5 py-1 rounded-full bg-violet-100 hover:bg-violet-200 text-[11px] font-bold text-violet-700">
+                      Sync Peek
+                    </button>
+                  </div>
                 </div>
 
-                <!-- Real 3D Peekaboo Mascot above Search Bar -->
+                <!-- Real 3D Scout Peek Mascot above Search Bar -->
                 <div class="relative pt-5">
-                  <div class="absolute -top-2 right-10 z-10 w-14 h-16 pointer-events-none">
-                    <img data-clip="peekaboo" src="" alt="Zoinkie peeking" class="w-full h-full object-contain" onerror="handleImgErr(this)" />
+                  <div class="absolute -top-2 right-8 z-10 w-14 h-16 pointer-events-none">
+                    <img data-clip="buddy_peek" src="" alt="Zoinkie scout peeking" class="w-full h-full object-contain" onerror="handleImgErr(this)" />
                   </div>
                   <div class="relative flex items-center z-20">
                     <svg class="w-4 h-4 text-violet-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                       <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
                     </svg>
-                    <input id="items-search-input" oninput="renderItems()" type="text" placeholder="Search or ask Zoinkie..." class="w-full pl-9 pr-11 py-2.5 rounded-2xl bg-white/95 border border-violet-200/80 text-[13px] font-medium placeholder-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400 shadow-sm" />
+                    <input id="items-search-input" oninput="forceOops=false; renderItems();" type="text" placeholder="Search or ask Zoinkie..." class="w-full pl-9 pr-11 py-2.5 rounded-2xl bg-white/95 border border-violet-200/80 text-[13px] font-medium placeholder-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400 shadow-sm" />
                   </div>
                 </div>
 
@@ -237,16 +244,16 @@
                 <span class="px-2.5 py-1 rounded-full bg-violet-100 text-violet-700 text-[11px] font-bold">Voice &amp; Feel</span>
               </div>
 
-              <!-- Voice Studio with REAL 3D Listen Zoinkie -->
+              <!-- Voice Studio with REAL 3D listen_fluid Zoinkie -->
               <div class="rounded-[24px] p-3.5 bg-gradient-to-br from-white via-violet-50/70 to-sky-50/80 border border-violet-200/80 shadow-sm space-y-3">
                 <div class="flex items-center gap-3">
                   <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-100 to-violet-100 border border-violet-200 flex items-center justify-center shrink-0 overflow-hidden">
-                    <img data-clip="listen" src="" alt="Zoinkie Voice Studio" class="w-16 h-16 object-contain" onerror="handleImgErr(this)" />
+                    <img data-clip="listen_fluid" src="" alt="Zoinkie Voice Studio" class="w-16 h-16 object-contain" onerror="handleImgErr(this)" />
                   </div>
                   <div class="min-w-0">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-violet-500">Zoinkie Voice Studio</div>
                     <div id="settings-voice-title" class="text-[15px] font-extrabold truncate">Zoinkie · Warm &amp; Playful</div>
-                    <p class="text-[11px] text-slate-500">Real 3D "listen" loop</p>
+                    <p class="text-[11px] text-slate-500">Fluid 3D "listen_fluid" loop</p>
                   </div>
                 </div>
                 <div class="grid grid-cols-4 gap-1.5">
@@ -275,18 +282,18 @@
                 </div>
               </div>
 
-              <!-- Review Card with REAL 3D Kiss/Heart Zoinkie -->
+              <!-- Your Best Bud Card with REAL 3D buddy_love Zoinkie -->
               <div class="rounded-[24px] p-4 bg-gradient-to-br from-[#6D28D9] via-[#5B21B6] to-[#4C1D95] text-white shadow-lg flex items-center justify-between gap-2">
-                <div class="space-y-1.5 max-w-[185px]">
-                  <div class="text-amber-300 text-sm">★★★★★</div>
+                <div class="space-y-1.5 max-w-[180px]">
+                  <div class="text-pink-300 text-xs font-extrabold uppercase tracking-wider">♥ Your Best Bud</div>
                   <h4 class="text-[17px] font-extrabold leading-tight">Loving Zoinks?</h4>
-                  <p class="text-[11px] text-violet-100/90 leading-snug">Your review helps more people find what they need.</p>
+                  <p class="text-[11px] text-violet-100/90 leading-snug">Zoinkie holds your 3D glowing heart whenever you leave a love note.</p>
                   <span class="mt-1 inline-flex px-3 py-1.5 rounded-xl bg-white text-violet-800 text-xs font-extrabold">Write a Review →</span>
                 </div>
-                <img data-clip="kiss" src="" alt="Zoinkie heart kiss" class="w-28 h-32 object-contain shrink-0 -mr-2" onerror="handleImgErr(this)" />
+                <img data-clip="buddy_love" src="" alt="Best Bud Love" class="w-28 h-32 object-contain shrink-0 -mr-2" onerror="handleImgErr(this)" />
               </div>
 
-              <p class="text-center text-[11px] text-slate-400 font-medium pb-4">Zoinks v1.0.2 (Build 28)</p>
+              <p class="text-center text-[11px] text-slate-400 font-medium pb-4">Zoinks v2.0 (Best Bud Suite)</p>
             </div>
 
             <!-- ==================== TAB 4: PROFILE ==================== -->
@@ -296,7 +303,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Synced</span>
               </div>
 
-              <!-- Hero Card with REAL 3D Wave Zoinkie -->
+              <!-- Hero Card with REAL 3D wave_fluid Zoinkie -->
               <div class="zoinks-card rounded-[24px] p-4">
                 <div class="flex items-center gap-3">
                   <div class="w-14 h-14 rounded-full bg-gradient-to-br from-violet-500 to-purple-800 flex items-center justify-center text-white text-xl font-extrabold shrink-0">O</div>
@@ -305,7 +312,7 @@
                     <p class="text-xs text-slate-500 truncate">ozzy@zoinksapp.com</p>
                     <span class="mt-1 inline-block px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[10px] font-bold">Since Dec 2025</span>
                   </div>
-                  <img data-clip="wave" src="" alt="Zoinkie wave" class="w-20 h-24 object-contain shrink-0 -mr-2" onerror="handleImgErr(this)" />
+                  <img data-clip="wave_fluid" src="" alt="Zoinkie buddy wave" class="w-20 h-24 object-contain shrink-0 -mr-2" onerror="handleImgErr(this)" />
                 </div>
                 <div class="mt-3 pt-3 border-t border-violet-100 grid grid-cols-3 gap-2 text-center">
                   <div class="p-2 rounded-xl bg-violet-50/80"><div class="text-[15px] font-black text-violet-700">65</div><div class="text-[10px] font-bold text-slate-500">MEMORIES</div></div>
@@ -356,23 +363,25 @@
           </div>
         </div>
 
-        <!-- Home Clip Quick Switcher -->
-        <div class="w-full max-w-[376px] p-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] grid grid-cols-4 gap-1.5 text-xs">
-          <button onclick="setHomeClip('idle')" class="py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Idle</button>
-          <button onclick="setHomeClip('listen')" class="py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Listen</button>
-          <button onclick="setHomeClip('think')" class="py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Think</button>
-          <button onclick="setHomeClip('celebrate')" class="py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Celebrate</button>
+        <!-- Home State Quick Switcher (6 Best Bud Home States) -->
+        <div class="w-full max-w-[376px] p-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] grid grid-cols-3 gap-1.5 text-xs">
+          <button onclick="setHomeClip('buddy_idle')" id="qbtn-buddy_idle" class="qstate-btn py-1.5 rounded-lg border border-violet-400 bg-violet-50 font-semibold text-violet-800">Buddy Idle</button>
+          <button onclick="setHomeClip('listen_fluid')" id="qbtn-listen_fluid" class="qstate-btn py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Listening</button>
+          <button onclick="setHomeClip('think_fluid')" id="qbtn-think_fluid" class="qstate-btn py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Thinking</button>
+          <button onclick="setHomeClip('buddy_saved')" id="qbtn-buddy_saved" class="qstate-btn py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Locked In!</button>
+          <button onclick="setHomeClip('celebrate_fluid')" id="qbtn-celebrate_fluid" class="qstate-btn py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Found It!</button>
+          <button onclick="setHomeClip('buddy_oops')" id="qbtn-buddy_oops" class="qstate-btn py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium">Oops!</button>
         </div>
       </section>
 
-      <!-- RIGHT: 7 REAL ANIMATED MASCOT CLIPS + SURFACE TESTER -->
+      <!-- RIGHT: 9 BEST BUD CLIPS + IPHONE HEVC-ALPHA SPECS -->
       <section id="pane-gallery" class="lg:col-span-7 space-y-4">
         <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-bold">7 Real Animated Clips (`clips-s9.blend`)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Switch stage surface below to verify clean alpha transparency on every app background.</p>
+            <h2 class="text-base sm:text-lg font-bold">All 9 Clips (iPhone Bundle: 2.62 MB / 2,618.8 KB HEVC-Alpha)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Retina 600×680 @ 30fps. Switch stage background below to inspect transparent alpha edges.</p>
           </div>
-          <div class="flex flex-wrap gap-1.5 text-xs">
+          <div class="flex flex-wrap gap-1.5 text-xs shrink-0">
             <button onclick="setSurface('surf-lavender')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[#F4EEFF] text-[#1E1145] font-semibold">Lavender</button>
             <button onclick="setSurface('surf-white')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white text-slate-900 font-semibold">White</button>
             <button onclick="setSurface('surf-purple')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[#5B21B6] text-white font-semibold">Dark Purple</button>
@@ -381,20 +390,44 @@
         </div>
 
         <div id="gallery-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+
+        <!-- iOS Developer Integration Note -->
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-sm text-[var(--foreground)]">iOS Delivery Format: Hardware HEVC-with-Alpha (`.mov`)</h3>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 font-bold">iOS 13+ Native · AVPlayer</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            Built in <strong>Blender 5.2</strong> (with Preserve Volume + Corrective Smooth skinning) instead of Rive so Zoinkie keeps full 3D gradient lighting, eye gloss, and 3D heart props. Exported as hardware-decoded <strong>MV-HEVC with Alpha (<code>hvc1</code>, <code>ContainsAlphaChannel: 1</code>)</strong> at <code>600×680 @ 30fps</code>: total bundle across all 9 clips is just <strong>2,618.8 KB (~2.56 MB)</strong> — under half the size of Retina WebP (<strong>5,670.6 KB</strong>) with near-zero CPU usage via iOS <code>AVQueuePlayer</code> / <code>AVPlayerLayer</code> (transparent <code>pixelBufferAttributes</code>).
+          </p>
+        </div>
       </section>
     </div>
   </div>
 
   <script>
-    const MASCOT_URI = {"idle": "assets/idle.webp?v=2", "listen": "assets/listen.webp?v=2", "think": "assets/think.webp?v=2", "celebrate": "assets/celebrate.webp?v=2", "peekaboo": "assets/peekaboo.webp?v=2", "kiss": "assets/kiss.webp?v=2", "wave": "assets/wave.webp?v=2"};
+    const MASCOT_URI = {
+      buddy_idle: "assets/v6/buddy_idle.webp?v=6",
+      listen_fluid: "assets/v6/listen_fluid.webp?v=6",
+      think_fluid: "assets/v6/think_fluid.webp?v=6",
+      buddy_saved: "assets/v6/buddy_saved.webp?v=6",
+      celebrate_fluid: "assets/v6/celebrate_fluid.webp?v=6",
+      buddy_oops: "assets/v6/buddy_oops.webp?v=6",
+      buddy_peek: "assets/v6/buddy_peek.webp?v=6",
+      buddy_love: "assets/v6/buddy_love.webp?v=6",
+      wave_fluid: "assets/v6/wave_fluid.webp?v=6"
+    };
+
     const clips = [
-      { key: "idle", title: "idle", tab: "home", where: "Home · Resting Stage", size: "393 KB", action: () => { switchTab("home"); setHomeClip("idle"); } },
-      { key: "listen", title: "listen", tab: "home", where: "Home & Settings · Listening", size: "263 KB", action: () => { switchTab("home"); setHomeClip("listen"); } },
-      { key: "think", title: "think", tab: "home", where: "Home · Searching Vault", size: "243 KB", action: () => { switchTab("home"); setHomeClip("think"); } },
-      { key: "celebrate", title: "celebrate", tab: "home", where: "Home · Saved / Found!", size: "370 KB", action: () => { switchTab("home"); setHomeClip("celebrate"); } },
-      { key: "peekaboo", title: "peekaboo", tab: "items", where: "Items · Search & Sync Peek", size: "185 KB", action: () => { switchTab("items"); triggerPeekDemo(); } },
-      { key: "kiss", title: "kiss", tab: "settings", where: "Settings · Loving Zoinks?", size: "251 KB", action: () => { switchTab("settings"); } },
-      { key: "wave", title: "wave", tab: "profile", where: "Profile · Greeting Ozzy", size: "189 KB", action: () => { switchTab("profile"); } }
+      { key: "buddy_idle", title: "Buddy Idle", frames: 96, tag: "NEW BEST BUD", where: "Home · Glance & Grin Loop", movKb: "365.0 KB", webpKb: "944.2 KB", action: () => { switchTab("home"); setHomeClip("buddy_idle"); } },
+      { key: "listen_fluid", title: "Listening", frames: 62, tag: "FLUID RIG", where: "Home & Settings · Mic Active", movKb: "292.7 KB", webpKb: "684.6 KB", action: () => { switchTab("home"); setHomeClip("listen_fluid"); } },
+      { key: "think_fluid", title: "Thinking", frames: 68, tag: "FLUID RIG", where: "Home · Searching Memory", movKb: "220.5 KB", webpKb: "450.5 KB", action: () => { switchTab("home"); setHomeClip("think_fluid"); } },
+      { key: "buddy_saved", title: "Locked In!", frames: 64, tag: "NEW BEST BUD", where: "Home · Temple Tap + Wink", movKb: "229.6 KB", webpKb: "470.1 KB", action: () => { switchTab("home"); setHomeClip("buddy_saved"); } },
+      { key: "celebrate_fluid", title: "Found It!", frames: 90, tag: "FLUID RIG", where: "Home · Hop + 360° Spin", movKb: "517.3 KB", webpKb: "952.9 KB", action: () => { switchTab("home"); setHomeClip("celebrate_fluid"); } },
+      { key: "buddy_oops", title: "Oops / Retry", frames: 68, tag: "NEW BEST BUD", where: "Home & Items · Friendly Shrug", movKb: "215.4 KB", webpKb: "369.0 KB", action: () => { switchTab("items"); forceOops = true; renderItems(); } },
+      { key: "buddy_peek", title: "Scout Peek", frames: 62, tag: "NEW BEST BUD", where: "Items · Visor Scan + Sync", movKb: "264.9 KB", webpKb: "624.6 KB", action: () => { switchTab("items"); triggerPeekDemo(); } },
+      { key: "buddy_love", title: "Best Bud Love", frames: 72, tag: "NEW BEST BUD", where: "Settings · 3D Heart Hug", movKb: "276.2 KB", webpKb: "636.1 KB", action: () => { switchTab("settings"); } },
+      { key: "wave_fluid", title: "Buddy Wave", frames: 54, tag: "FLUID RIG", where: "Profile · Greeting Ozzy", movKb: "237.2 KB", webpKb: "538.6 KB", action: () => { switchTab("profile"); } }
     ];
 
     const itemsData = [
@@ -408,6 +441,7 @@
 
     let activeSurface = "surf-lavender";
     let currentRoom = "All";
+    let forceOops = false;
     let voiceTimer = null;
 
     function setStudioView(mode) {
@@ -440,22 +474,35 @@
     }
 
     function renderGallery() {
-      document.getElementById("gallery-cards").innerHTML = clips.map((c, idx) => `
-        <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
-          <div class="mascot-stage-box h-48 rounded-xl flex items-center justify-center p-2 ${activeSurface}">
-            <img src="${MASCOT_URI[c.key]}" alt="${c.title}" class="h-full w-auto object-contain" onerror="handleImgErr(this)" />
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-bold">${c.title} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${c.size})</span></div>
-              <div class="text-xs text-[var(--muted-foreground)]">${c.where}</div>
+      document.getElementById("gallery-cards").innerHTML = clips.map((c, idx) => {
+        const badgeCls = c.tag === "NEW BEST BUD"
+          ? "bg-pink-500/15 text-pink-700"
+          : "bg-emerald-500/15 text-emerald-700";
+        return `
+          <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="relative mascot-stage-box h-48 rounded-xl flex items-center justify-center p-2 ${activeSurface}">
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${c.tag}</span>
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/85 text-[10px] font-semibold text-slate-600">${c.frames}f</span>
+                <img src="${MASCOT_URI[c.key]}" alt="${c.title}" class="h-full w-auto object-contain" onerror="handleImgErr(this)" />
+              </div>
+              <div>
+                <div class="text-sm font-bold">${c.title}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${c.where}</div>
+              </div>
             </div>
-            <button onclick="clips[${idx}].action()" class="px-2.5 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-semibold hover:bg-violet-700 transition shrink-0">
-              Preview in App
-            </button>
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-1 text-[10px] font-bold">
+                <span class="px-2 py-0.5 rounded-md bg-violet-500/10 text-violet-700">iOS .mov: ${c.movKb}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-500/10 text-slate-600">WebP: ${c.webpKb}</span>
+              </div>
+              <button onclick="clips[${idx}].action()" class="w-full py-1.5 rounded-xl bg-violet-600 text-white text-xs font-semibold hover:bg-violet-700 transition">
+                Preview in App
+              </button>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function switchTab(tab) {
@@ -473,6 +520,13 @@
     function setHomeClip(clip) {
       clearTimeout(voiceTimer);
       document.getElementById("home-real-mascot").src = MASCOT_URI[clip];
+      document.querySelectorAll(".qstate-btn").forEach(btn => {
+        const active = btn.id === `qbtn-${clip}`;
+        btn.className = active
+          ? "qstate-btn py-1.5 rounded-lg border border-violet-500 bg-violet-100 font-semibold text-violet-800"
+          : "qstate-btn py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400 font-medium";
+      });
+
       const pill = document.getElementById("home-voice-pill");
       const pillText = document.getElementById("home-voice-text");
       const board = document.getElementById("home-signboard");
@@ -486,34 +540,46 @@
       pill.classList.add("hidden"); badge.classList.add("hidden");
       board.classList.remove("anim-board-pop"); void board.offsetWidth; board.classList.add("anim-board-pop");
 
-      if (clip === "idle") {
+      if (clip === "buddy_idle") {
         text.textContent = "Passport is in duffle bag";
-        sub.textContent = "Real 3D clips-s9.blend · idle";
-      } else if (clip === "listen") {
+        sub.textContent = "Best Bud Suite v6 · buddy_idle";
+      } else if (clip === "listen_fluid") {
         pill.classList.remove("hidden"); pill.classList.add("flex");
-        pillText.textContent = '"Where did I put my passport?"';
+        pillText.textContent = '"Remember my spare keys are in the blue bowl"';
         r1.classList.remove("hidden"); r2.classList.remove("hidden");
         text.textContent = "Go ahead, I'm listening...";
-        sub.textContent = "Real 3D clips-s9.blend · listen";
-      } else if (clip === "think") {
+        sub.textContent = "Best Bud Suite v6 · listen_fluid";
+      } else if (clip === "think_fluid") {
         pill.classList.remove("hidden"); pill.classList.add("flex");
-        pillText.textContent = "Checking your 65 memories...";
+        pillText.textContent = "Locking into your memory vault...";
         text.textContent = "Hmm, let me check...";
-        sub.textContent = "Real 3D clips-s9.blend · think";
-      } else if (clip === "celebrate") {
+        sub.textContent = "Best Bud Suite v6 · think_fluid";
+      } else if (clip === "buddy_saved") {
+        badge.textContent = "✓ LOCKED IN BRAIN!";
+        badge.className = "mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-sky-100 text-sky-700";
+        text.textContent = "Spare keys saved in blue bowl!";
+        sub.textContent = "Best Bud Suite v6 · buddy_saved (temple tap + wink)";
+      } else if (clip === "celebrate_fluid") {
         badge.textContent = "★ FOUND IT!";
         badge.className = "mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-emerald-100 text-emerald-700";
         text.textContent = "Passport is in duffle bag";
-        sub.textContent = "Real 3D clips-s9.blend · celebrate";
+        sub.textContent = "Best Bud Suite v6 · celebrate_fluid (360° hop)";
+      } else if (clip === "buddy_oops") {
+        badge.textContent = "OOPS · TRY AGAIN";
+        badge.className = "mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-100 text-amber-800";
+        text.textContent = "Hmm, I missed that — say it one more time?";
+        sub.textContent = "Best Bud Suite v6 · buddy_oops";
       }
     }
 
+    let demoTurn = 0;
     function triggerVoiceDemo() {
       switchTab("home");
-      setHomeClip("listen");
+      setHomeClip("listen_fluid");
+      const ending = (demoTurn++ % 2 === 0) ? "buddy_saved" : "celebrate_fluid";
       voiceTimer = setTimeout(() => {
-        setHomeClip("think");
-        voiceTimer = setTimeout(() => setHomeClip("celebrate"), 1400);
+        setHomeClip("think_fluid");
+        voiceTimer = setTimeout(() => setHomeClip(ending), 1400);
       }, 1500);
     }
 
@@ -521,6 +587,11 @@
       const el = document.getElementById("peek-overlay");
       el.classList.remove("hidden");
       setTimeout(() => el.classList.add("hidden"), 2250);
+    }
+
+    function toggleNotFoundDemo() {
+      forceOops = !forceOops;
+      renderItems();
     }
 
     function pickVoice(name, desc) {
@@ -537,12 +608,24 @@
       const q = (document.getElementById("items-search-input").value || "").toLowerCase();
       const rooms = ["All", "Kitchen", "Studio", "Hallway", "Hangar", "Travel"];
       document.getElementById("room-pills").innerHTML = rooms.map(r => `
-        <button onclick="currentRoom='${r}'; renderItems();" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold ${
-          currentRoom === r ? "bg-violet-600 text-white" : "bg-white/85 text-violet-800 border border-violet-200"
+        <button onclick="forceOops=false; currentRoom='${r}'; renderItems();" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold ${
+          currentRoom === r && !forceOops ? "bg-violet-600 text-white" : "bg-white/85 text-violet-800 border border-violet-200"
         }">${r}</button>
       `).join("");
 
-      const filtered = itemsData.filter(it => (currentRoom === "All" || it.room === currentRoom) && (!q || it.name.toLowerCase().includes(q) || it.spot.toLowerCase().includes(q)));
+      const filtered = forceOops ? [] : itemsData.filter(it => (currentRoom === "All" || it.room === currentRoom) && (!q || it.name.toLowerCase().includes(q) || it.spot.toLowerCase().includes(q)));
+      if (filtered.length === 0) {
+        document.getElementById("items-list-container").innerHTML = `
+          <div class="zoinks-card rounded-[24px] p-5 flex flex-col items-center text-center space-y-2 mt-2">
+            <img src="${MASCOT_URI.buddy_oops}" alt="Zoinkie oops" class="w-36 h-40 object-contain" onerror="handleImgErr(this)" />
+            <div class="text-[15px] font-extrabold text-[#1E1145]">Oops — nothing matched that yet!</div>
+            <p class="text-xs text-slate-500 max-w-[230px]">Tell Zoinkie where you kept it, or tap below to restore all saved spots.</p>
+            <button onclick="forceOops=false; document.getElementById('items-search-input').value=''; renderItems();" class="px-4 py-1.5 rounded-full bg-violet-600 text-white text-xs font-bold">Show All 65 Spots</button>
+          </div>
+        `;
+        return;
+      }
+
       document.getElementById("items-list-container").innerHTML = filtered.map(it => `
         <div class="zoinks-card rounded-[20px] p-3 flex items-center gap-3">
           <div class="w-10 h-10 rounded-[14px] ${it.tint} flex items-center justify-center text-lg shrink-0">${it.emoji}</div>
