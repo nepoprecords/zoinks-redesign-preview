@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Zoinkie Skeleton &amp; Fluidity Audit — Before vs. After (Wave)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F8F7FC;
+      --card: #FFFFFF;
+      --border: #E5E0F5;
+      --foreground: #1E1145;
+      --muted-foreground: #645985;
+      --primary: #7C3AED;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+        .surf-lavender { background: linear-gradient(180deg, #FAF8FF 0%, #EFEAFF 100%); }
+    .surf-white { background: #FFFFFF; }
+    .surf-checker {
+      background-color: #e5e7eb;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 py-5 sm:px-6 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 text-white font-bold text-sm shadow-sm">Z</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Zoinkie Skeleton &amp; Fluidity Audit: Wave</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Comparing <strong class="text-[var(--foreground)]">Before (Claude · s9)</strong> vs. <strong class="text-[var(--foreground)]">After (Fine-Tuned Rig + Fluid Wave)</strong>. <a href="index.html" class="font-semibold text-[var(--primary)] underline ml-1">← Back to 4-Tab App Preview</a> · <a href="assets/compare/wave-compare-sheet.png?v=3" target="_blank" class="font-semibold text-[var(--primary)] underline ml-1">Open Filmstrip ↗</a>
+        </p>
+      </div>
+
+      <!-- Controls: Speed & Surface -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="flex p-1 rounded-full bg-[var(--card)] border border-[var(--border)]">
+          <button onclick="setSpeed('norm')" id="spd-norm" class="px-3 py-1 rounded-full font-semibold transition">1× Normal</button>
+          <button onclick="setSpeed('slow')" id="spd-slow" class="px-3 py-1 rounded-full font-semibold transition">0.5× Slow-Mo</button>
+        </div>
+        <div class="flex p-1 rounded-full bg-[var(--card)] border border-[var(--border)] gap-1">
+          <button onclick="setSurface('surf-lavender')" class="px-2.5 py-1 rounded-full bg-[#F4EEFF] text-[#1E1145] font-semibold">Lavender</button>
+          <button onclick="setSurface('surf-white')" class="px-2.5 py-1 rounded-full bg-white text-slate-900 font-semibold">White</button>
+          <button onclick="setSurface('surf-checker')" class="px-2.5 py-1 rounded-full font-semibold">Alpha</button>
+        </div>
+        <button onclick="restartSync()" class="px-3 py-1.5 rounded-full bg-violet-600 text-white font-semibold hover:bg-violet-700 transition">↻ Sync Replay</button>
+      </div>
+    </header>
+
+    <!-- ROW 1: FULL BODY SIDE BY SIDE -->
+    <section class="space-y-2">
+      <h2 class="text-sm sm:text-base font-bold">1. Full Body Motion (Anticipation · Spine Sway · Counterbalance · Settle)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 font-bold">BEFORE · Claude (clips-s9.blend)</span>
+            <span class="text-[var(--muted-foreground)] font-mono">1.70s · 52 frames</span>
+          </div>
+          <div class="stage-box h-72 rounded-xl flex items-center justify-center p-2 surf-lavender">
+            <img id="img-full-before" src="" alt="Before Full Body" class="h-full w-auto object-contain" />
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Frozen <code class="px-1 rounded bg-[var(--background)]">CTRL_Shoulder.L</code>, linear skinning crease at elbow, dead right arm, and an abrupt 86° forearm/wrist twist on the settle down.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-violet-500/40 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-bold">AFTER · Fine-Tuned Rig (wave_fluid)</span>
+            <span class="text-[var(--muted-foreground)] font-mono">2.20s · 67 frames</span>
+          </div>
+          <div class="stage-box h-72 rounded-xl flex items-center justify-center p-2 surf-lavender">
+            <img id="img-full-after" src="" alt="After Full Body" class="h-full w-auto object-contain" />
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Squash anticipation dip, active clavicle/shoulder elevation, spine counter-sway, active right-arm counterbalance, subtle heel lift, and cushioned wrist float-down.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: ZOOMED PALM / HAND / ELBOW CLOSE-UP -->
+    <section class="space-y-2">
+      <h2 class="text-sm sm:text-base font-bold">2. Zoomed Palm, Wrist, Fingers &amp; Elbow Close-Up</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 font-bold">BEFORE · Hand &amp; Elbow Close-Up</span>
+            <span class="text-[var(--muted-foreground)]">Pinched elbow + flat paddle</span>
+          </div>
+          <div class="stage-box h-64 rounded-xl flex items-center justify-center p-2 surf-lavender">
+            <img id="img-hand-before" src="" alt="Before Hand Close-Up" class="h-full w-auto object-contain" />
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Finger curl locks at <code class="px-1 rounded bg-[var(--background)]">0.00</code> (rigid starfish), no finger spread/gather driver, and elbow volume collapses on the bend.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-violet-500/40 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-bold">AFTER · Hand &amp; Elbow Close-Up</span>
+            <span class="text-[var(--muted-foreground)]">Volume preserved + wrist whip</span>
+          </div>
+          <div class="stage-box h-64 rounded-xl flex items-center justify-center p-2 surf-lavender">
+            <img id="img-hand-after" src="" alt="After Hand Close-Up" class="h-full w-auto object-contain" />
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Dual Quaternion volume preservation + <code class="px-1 rounded bg-[var(--background)]">CorrectiveSmooth</code>, new <code class="px-1 rounded bg-[var(--background)]">spread</code> driver + anatomical curl cascade (<code class="px-1 rounded bg-[var(--background)]">0.88×..1.24×</code>), and 3.5-frame wrist overlap lag.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIG CHANGELOG -->
+    <section class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs sm:text-sm">
+      <h3 class="font-bold">What Was Fixed in the Skeleton &amp; Rig (<code class="font-mono text-violet-400">zoinkie-fluid-rig.blend</code>)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--muted-foreground)]">
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <strong class="text-[var(--foreground)]">1. Volume-Preserving Joints:</strong> Enabled <code class="px-1 rounded bg-[var(--card)]">use_deform_preserve_volume = True</code> + <code class="px-1 rounded bg-[var(--card)]">CorrectiveSmooth</code> (factor 0.62, 8 iters) so elbows &amp; wrists stay round and smooth.
+        </div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <strong class="text-[var(--foreground)]">2. Palm &amp; Finger Rig Upgrade:</strong> Added <code class="px-1 rounded bg-[var(--card)]">spread</code> property + Z-splay drivers on <code class="px-1 rounded bg-[var(--card)]">CTRL_Hand.L/R</code> and anatomical curl cascade (<code class="px-1 rounded bg-[var(--card)]">0.88×–1.24×</code>).
+        </div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <strong class="text-[var(--foreground)]">3. Active Clavicles &amp; Clean Forearm Roll:</strong> Unlocked <code class="px-1 rounded bg-[var(--card)]">CTRL_Shoulder.L/R</code> (+13.5° lift) and smoothed <code class="px-1 rounded bg-[var(--card)]">roll</code> (-72°) so the arm never snaps 86° backward on settle.
+        </div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <strong class="text-[var(--foreground)]">4. Overlapping Action &amp; Eye Life:</strong> Forearm trails shoulder, wrist trails forearm by ~3.5 frames, fingers breathe on each arc, and Zoinkie blinks warmly at peak wave.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const WAVE_URI = {"wave_before": "assets/compare/wave_before.webp?v=3", "wave_before_slow": "assets/compare/wave_before_slow.webp?v=3", "wave_after": "assets/compare/wave_after.webp?v=3", "wave_after_slow": "assets/compare/wave_after_slow.webp?v=3", "wave_hand_before": "assets/compare/wave_hand_before.webp?v=3", "wave_hand_before_slow": "assets/compare/wave_hand_before_slow.webp?v=3", "wave_hand_after": "assets/compare/wave_hand_after.webp?v=3", "wave_hand_after_slow": "assets/compare/wave_hand_after_slow.webp?v=3"};
+    let currentSpeed = "norm";
+
+    function setSpeed(spd) {
+      currentSpeed = spd;
+      document.getElementById("spd-norm").className = spd === "norm"
+        ? "px-3 py-1 rounded-full font-semibold bg-violet-600 text-white transition"
+        : "px-3 py-1 rounded-full font-semibold text-[var(--muted-foreground)] transition";
+      document.getElementById("spd-slow").className = spd === "slow"
+        ? "px-3 py-1 rounded-full font-semibold bg-violet-600 text-white transition"
+        : "px-3 py-1 rounded-full font-semibold text-[var(--muted-foreground)] transition";
+      restartSync();
+    }
+
+    function setSurface(cls) {
+      document.querySelectorAll(".stage-box").forEach(el => {
+        const h = el.classList.contains("h-72") ? "h-72" : "h-64";
+        el.className = `stage-box ${h} rounded-xl flex items-center justify-center p-2 ${cls}`;
+      });
+    }
+
+    function restartSync() {
+      const sfx = currentSpeed === "slow" ? "_slow" : "";
+      const map = {
+        "img-full-before": WAVE_URI[`wave_before${sfx}`],
+        "img-full-after": WAVE_URI[`wave_after${sfx}`],
+        "img-hand-before": WAVE_URI[`wave_hand_before${sfx}`],
+        "img-hand-after": WAVE_URI[`wave_hand_after${sfx}`],
+      };
+      for (const [id, uri] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        el.src = "";
+        setTimeout(() => { el.src = uri; }, 20);
+      }
+    }
+
+    setSpeed("norm");
+  </script>
+</body>
+</html>
