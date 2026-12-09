@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Zoinks Best Bud Mascot Suite — Live Dev Link (v8 · Polished Expressions)</title>
+  <title>Zoinks Best Bud Mascot Suite — Live Dev Link (v9 · Witty Pixar Rig Overhaul)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -88,12 +88,12 @@
       <div class="space-y-1">
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 text-white font-bold text-sm shadow-sm">Z</span>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Zoinks Best Bud Mascot Suite — Live Dev Link (v8 · Polished Expressions)</h1>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Zoinks Best Bud Mascot Suite — Live Dev Link (v9 · Witty Pixar Rig Overhaul)</h1>
           <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 text-[11px] font-bold">9 Clips · 600×680 Pure-FK HEVC-Alpha</span>
         </div>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-          Upgraded on top of the v7 Tripo rig in <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">zoinkie-v8-work.blend</code> (lower heart + rising mini hearts, idle foot-tap, joyful wave smile &amp; animated brows). Total iPhone bundle: <strong>2,873.7 KB</strong> (9 HEVC-Alpha <code>.mov</code> files).
-          <a href="assets/v8/best-bud-v8-sheet.png?v=8" target="_blank" class="font-semibold text-[var(--primary)] underline ml-1">Open 9-Pose HQ Sheet ↗</a>
+          Upgraded on the v9 Tripo rig in <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">zoinkie-v9-work.blend</code> (3-finger+thumb hands, concave palm &amp; round arm volume, 3-point curving brows, sculpted 3D mouth &amp; palm-forward wave). Total iPhone bundle: <strong>2,872.9 KB</strong> (9 HEVC-Alpha <code>.mov</code> files).
+          <a href="assets/v9/best-bud-v9-sheet.png?v=9" target="_blank" class="font-semibold text-[var(--primary)] underline ml-1">Open 9-Pose HQ Sheet ↗</a>
         </p>
       </div>
 
@@ -174,7 +174,7 @@
                 <div id="home-signboard" class="relative z-20 w-[292px] min-h-[100px] rounded-[22px] zoinks-signboard px-5 py-4 flex flex-col items-center justify-center text-center">
                   <span id="board-badge" class="hidden mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide"></span>
                   <p id="board-text" class="text-[16px] font-bold text-[#1E1145] leading-snug">Passport is in duffle bag</p>
-                  <span id="board-sub" class="mt-1 text-[11px] font-medium text-violet-600/80">Best Bud Suite v8 · buddy_idle</span>
+                  <span id="board-sub" class="mt-1 text-[11px] font-medium text-violet-600/80">Best Bud Suite v9 · buddy_idle</span>
                 </div>
 
                 <div class="flex items-center justify-center gap-1.5 mt-3">
@@ -407,27 +407,27 @@
 
   <script>
     const MASCOT_URI = {
-      buddy_idle: "assets/v8/buddy_idle.webp?v=8",
-      listen_fluid: "assets/v8/listen_fluid.webp?v=8",
-      think_fluid: "assets/v8/think_fluid.webp?v=8",
-      buddy_saved: "assets/v8/buddy_saved.webp?v=8",
-      celebrate_fluid: "assets/v8/celebrate_fluid.webp?v=8",
-      buddy_oops: "assets/v8/buddy_oops.webp?v=8",
-      buddy_peek: "assets/v8/buddy_peek.webp?v=8",
-      buddy_love: "assets/v8/buddy_love.webp?v=8",
-      wave_fluid: "assets/v8/wave_fluid.webp?v=8"
+      buddy_idle: "assets/v9/buddy_idle.webp?v=9",
+      listen_fluid: "assets/v9/listen_fluid.webp?v=9",
+      think_fluid: "assets/v9/think_fluid.webp?v=9",
+      buddy_saved: "assets/v9/buddy_saved.webp?v=9",
+      celebrate_fluid: "assets/v9/celebrate_fluid.webp?v=9",
+      buddy_oops: "assets/v9/buddy_oops.webp?v=9",
+      buddy_peek: "assets/v9/buddy_peek.webp?v=9",
+      buddy_love: "assets/v9/buddy_love.webp?v=9",
+      wave_fluid: "assets/v9/wave_fluid.webp?v=9"
     };
 
     const clips = [
-      { key: "buddy_idle", title: "Buddy Idle", frames: 96, tag: "v8 · FOOT-TAP", where: "Home · Foot-Tap + Cheeky Side-Eye", movKb: "385.1 KB", webpKb: "956.1 KB", action: () => { switchTab("home"); setHomeClip("buddy_idle"); } },
-      { key: "listen_fluid", title: "Listening", frames: 62, tag: "v8 · FLUID", where: "Home & Settings · Ear Cup + Smile", movKb: "285.3 KB", webpKb: "675.6 KB", action: () => { switchTab("home"); setHomeClip("listen_fluid"); } },
-      { key: "think_fluid", title: "Thinking", frames: 68, tag: "v8 · EXPRESSIVE", where: "Home · Brow Arch & Aha! Pop", movKb: "224.2 KB", webpKb: "617.7 KB", action: () => { switchTab("home"); setHomeClip("think_fluid"); } },
-      { key: "buddy_saved", title: "Locked In!", frames: 64, tag: "v8 · GOTCHA", where: "Home · Finger-Gun + Big Wink-Grin", movKb: "243.3 KB", webpKb: "642.1 KB", action: () => { switchTab("home"); setHomeClip("buddy_saved"); } },
-      { key: "celebrate_fluid", title: "Found It!", frames: 90, tag: "v8 · FLUID", where: "Home · Hop + 360° Spin", movKb: "518.2 KB", webpKb: "954.5 KB", action: () => { switchTab("home"); setHomeClip("celebrate_fluid"); } },
-      { key: "buddy_oops", title: "Oops / Retry", frames: 68, tag: "v8 · EXPRESSIVE", where: "Home & Items · Ooh -> Cheeky Grin", movKb: "342.5 KB", webpKb: "734.7 KB", action: () => { switchTab("items"); forceOops = true; renderItems(); } },
-      { key: "buddy_peek", title: "Scout Peek", frames: 62, tag: "v8 · GOTCHA", where: "Items · Squint Sneak + Aha! Point", movKb: "271.2 KB", webpKb: "573.3 KB", action: () => { switchTab("items"); triggerPeekDemo(); } },
-      { key: "buddy_love", title: "Best Bud Love", frames: 72, tag: "v8 · MINI HEARTS", where: "Settings · Lower Heart + Rising Hearts", movKb: "365.9 KB", webpKb: "769.2 KB", action: () => { switchTab("settings"); } },
-      { key: "wave_fluid", title: "Buddy Wave", frames: 54, tag: "v8 · BIG SMILE", where: "Profile · Warm Smile + Toe Lift", movKb: "238.0 KB", webpKb: "534.6 KB", action: () => { switchTab("profile"); } }
+      { key: "buddy_idle", title: "Buddy Idle", frames: 96, tag: "v9 · FOOT-TAP", where: "Home · Foot-Tap + Sarcastic Side-Eye", movKb: "394.7 KB", webpKb: "960.2 KB", action: () => { switchTab("home"); setHomeClip("buddy_idle"); } },
+      { key: "listen_fluid", title: "Listening", frames: 62, tag: "v9 · SKEPTICAL", where: "Home & Settings · Ear Cup + Skeptical Grin", movKb: "282.1 KB", webpKb: "669.5 KB", action: () => { switchTab("home"); setHomeClip("listen_fluid"); } },
+      { key: "think_fluid", title: "Thinking", frames: 68, tag: "v9 · WITTY", where: "Home · Brow Arch + Aha! Pop", movKb: "237.1 KB", webpKb: "637.6 KB", action: () => { switchTab("home"); setHomeClip("think_fluid"); } },
+      { key: "buddy_saved", title: "Locked In!", frames: 64, tag: "v9 · GOTCHA", where: "Home · Finger-Gun + Cocky Wink-Grin", movKb: "254.7 KB", webpKb: "674.9 KB", action: () => { switchTab("home"); setHomeClip("buddy_saved"); } },
+      { key: "celebrate_fluid", title: "Found It!", frames: 90, tag: "v9 · FISTS+LAUGH", where: "Home · Hop + 360° Spin + Laugh", movKb: "488.6 KB", webpKb: "943.1 KB", action: () => { switchTab("home"); setHomeClip("celebrate_fluid"); } },
+      { key: "buddy_oops", title: "Oops / Retry", frames: 68, tag: "v9 · 3D O -> WINCE", where: "Home & Items · Shocked O -> Wince -> Grin", movKb: "344.5 KB", webpKb: "748.9 KB", action: () => { switchTab("items"); forceOops = true; renderItems(); } },
+      { key: "buddy_peek", title: "Scout Peek", frames: 62, tag: "v9 · GOTCHA", where: "Items · Furrowed Sneak + 1-Finger Point", movKb: "269.1 KB", webpKb: "569.2 KB", action: () => { switchTab("items"); triggerPeekDemo(); } },
+      { key: "buddy_love", title: "Best Bud Love", frames: 72, tag: "v9 · MINI HEARTS", where: "Settings · Lower Heart + Rising Hearts", movKb: "369.4 KB", webpKb: "779.3 KB", action: () => { switchTab("settings"); } },
+      { key: "wave_fluid", title: "Buddy Wave", frames: 54, tag: "v9 · PALM WAVE", where: "Profile · Palm-Forward Wave + Laugh", movKb: "232.7 KB", webpKb: "533.3 KB", action: () => { switchTab("profile"); } }
     ];
 
     const itemsData = [
@@ -542,33 +542,33 @@
 
       if (clip === "buddy_idle") {
         text.textContent = "Passport is in duffle bag";
-        sub.textContent = "Best Bud Suite v8 · buddy_idle (foot-tap)";
+        sub.textContent = "Best Bud Suite v9 · buddy_idle (foot-tap + side-eye)";
       } else if (clip === "listen_fluid") {
         pill.classList.remove("hidden"); pill.classList.add("flex");
         pillText.textContent = '"Remember my spare keys are in the blue bowl"';
         r1.classList.remove("hidden"); r2.classList.remove("hidden");
         text.textContent = "Go ahead, I'm listening...";
-        sub.textContent = "Best Bud Suite v8 · listen_fluid";
+        sub.textContent = "Best Bud Suite v9 · listen_fluid";
       } else if (clip === "think_fluid") {
         pill.classList.remove("hidden"); pill.classList.add("flex");
         pillText.textContent = "Locking into your memory vault...";
         text.textContent = "Oh really? Let me check...";
-        sub.textContent = "Best Bud Suite v8 · think_fluid";
+        sub.textContent = "Best Bud Suite v9 · think_fluid";
       } else if (clip === "buddy_saved") {
         badge.textContent = "✓ GOTCHA! LOCKED IN!";
         badge.className = "mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-sky-100 text-sky-700";
         text.textContent = "Spare keys saved in blue bowl!";
-        sub.textContent = "Best Bud Suite v8 · buddy_saved (finger-gun + wink)";
+        sub.textContent = "Best Bud Suite v9 · buddy_saved (finger-gun + wink)";
       } else if (clip === "celebrate_fluid") {
         badge.textContent = "★ FOUND IT!";
         badge.className = "mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-emerald-100 text-emerald-700";
         text.textContent = "Passport is in duffle bag";
-        sub.textContent = "Best Bud Suite v8 · celebrate_fluid (360° hop)";
+        sub.textContent = "Best Bud Suite v9 · celebrate_fluid (360° hop)";
       } else if (clip === "buddy_oops") {
         badge.textContent = "OOPS · TRY AGAIN";
         badge.className = "mb-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-100 text-amber-800";
         text.textContent = "Welp — say it one more time?";
-        sub.textContent = "Best Bud Suite v8 · buddy_oops";
+        sub.textContent = "Best Bud Suite v9 · buddy_oops";
       }
     }
 
